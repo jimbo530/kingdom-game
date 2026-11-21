@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+
+# keeper / live-tick runtime dir (not part of the client; set via KINGDOM_KEEPERS)
+keepers/
+
+# test-run scratch files
+world-state.backup.testrun.json
+assignments.backup.testrun.json

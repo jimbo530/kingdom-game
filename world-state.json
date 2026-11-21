@@ -1,0 +1,128 @@
+{
+  "_note": "MATERIALIZED-HEX REGISTRY + GROUPS (game-layer state, NOT on chain). STATE materializes per-hex on first touch (walk/work/claim). Terrain/resources are NOT stored here — they are pure seed-math from world.js (world.config.json worldSeed). This registry holds what the seed cannot: claims, camps, depletion, per-hex state, plus the clan's GROUPS (home + expeditions), per-group assignments/loadouts/travel, and the explored fog-lift set. Start = origin + 6 neighbors.",
+  "worldSeed": "KINGDOM-0xded9650d1206d1756197731e661ce1f03934938b",
+  "updatedUtc": "2026-11-21T21:05:41.387Z",
+  "origin": {
+    "q": 0,
+    "r": 0
+  },
+  "_groups": "GROUPS (travel.js): the clan roster splits into named groups. HOME sits at origin and eats from the clan GRANARY (the float, home granary). Expeditions are formed from members, carry a LOADOUT (a second stock allocated from the granary, ledger-side), travel the world (inTransit computed continuously at 30 min/hex), stop to work (per-group assignments onto the hex they stand on), and eat from their own loadout. A group is EITHER atHex {q,r} (at rest) OR inTransit {from,to,path,departedAtMs} (moving). levers mirror the home levers (mealsPerDay 1-5 / pullFrom / autoEat). members = tokenIds. HOME holds every member not in an expedition.",
+  "groups": {
+    "home": {
+      "name": "Home",
+      "home": true,
+      "members": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "atHex": {
+        "q": 0,
+        "r": 0
+      },
+      "inTransit": null,
+      "loadout": {},
+      "levers": {
+        "mealsPerDay": 1,
+        "pullFrom": "bottom",
+        "autoEat": true
+      },
+      "assignments": {}
+    }
+  },
+  "_explored": "FOG-LIFT set: hex keys 'q,r' the clan has seen (visited + viewshed). Persists so the map remembers the clan's walks. Seeded with origin + its viewshed at init.",
+  "explored": [
+    "0,0",
+    "1,0",
+    "1,-1",
+    "0,-1",
+    "-1,0",
+    "-1,1",
+    "0,1",
+    "2,0",
+    "2,-1",
+    "2,-2",
+    "1,-2",
+    "0,-2",
+    "-1,-1",
+    "-2,0",
+    "-2,1",
+    "-2,2",
+    "-1,2",
+    "0,2",
+    "1,1"
+  ],
+  "hexes": {
+    "0,0": {
+      "q": 0,
+      "r": 0,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-origin",
+      "claim": {
+        "clan": "starter",
+        "wallet": "0x0000000000000000000000000000000000000001",
+        "kind": "settlement"
+      }
+    },
+    "1,0": {
+      "q": 1,
+      "r": 0,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-neighbor",
+      "claim": null,
+      "camp": null
+    },
+    "1,-1": {
+      "q": 1,
+      "r": -1,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-neighbor",
+      "claim": null,
+      "camp": null
+    },
+    "0,-1": {
+      "q": 0,
+      "r": -1,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-neighbor",
+      "claim": null,
+      "camp": null
+    },
+    "-1,0": {
+      "q": -1,
+      "r": 0,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-neighbor",
+      "claim": null,
+      "camp": null
+    },
+    "-1,1": {
+      "q": -1,
+      "r": 1,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-neighbor",
+      "claim": null,
+      "camp": null
+    },
+    "0,1": {
+      "q": 0,
+      "r": 1,
+      "materializedUtc": "2026-11-21T00:00:00.000Z",
+      "materializedBy": "init-neighbor",
+      "claim": null,
+      "camp": null
+    }
+  },
+  "granary": {
+    "MOREL": 32,
+    "CHANT": 32,
+    "PORC": 32
+  }
+}
