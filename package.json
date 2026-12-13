@@ -1,0 +1,10 @@
+{
+  "name": "kingdom-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kingdom Game — hex client for the on-chain Kingdom Builder on Base",
+  "scripts": {
+    "test": "node test.js && node world.test.js && node names.test.js && node construction.test.js && node construction.keeper.test.js && node travel.test.js",
+    "serve:live": "node serve-live.cjs"
+  }
+}
